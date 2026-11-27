@@ -52,7 +52,7 @@ const robot = `<g class="robot" transform="translate(40 40)">
   </g>
   <!-- water -->
   <g class="water" fill="#9fc3cf">${[0, 1, 2, 3, 4, 5].map((i) =>
-    `<ellipse cx="${236 + (i % 3) * 12}" cy="${50 + (i % 2) * 6}" rx="2.6" ry="4" style="--d:${i}"/>`).join('')}</g>
+    `<ellipse cx="${242 + (i % 3) * 5}" cy="${110 + (i % 2) * 5}" rx="2.6" ry="4" style="--d:${i}"/>`).join('')}</g>
 </g>`;
 
 export function plot(notes) {

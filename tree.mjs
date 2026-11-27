@@ -58,16 +58,19 @@ export function grow(posts) {
     branch(baseX + side * 3, y, a, len * 1.15, 20 - t * 6, i === 0 ? 5 : 4, 1, i);
   }
 
-  // A post's bloom sits on its limb's outermost tip, kept clear of the other blooms. Newest post on the top limb.
-  const placed = [];
+  // A post's fruit hangs from a tip on its limb, kept clear of the other fruit. Newest post on the top limb.
+  // It picks the tip with the most leaves around it, so the fruit sits inside the foliage, not on the outline.
+  const placed = [], stalks = [];
+  const cover = (t) => leaves.filter((l) => Math.hypot(l.x - t.x, l.y - t.y + 20) < 75).length;
   const blooms = posts.map((post, i) => {
-    const own = tips.filter((t) => t.limb === i)
-      .sort((p, q) => Math.hypot(q.x - baseX, q.y - trunkTop) - Math.hypot(p.x - baseX, p.y - trunkTop));
-    const tip = own.find((t) => placed.every((o) => Math.hypot(t.x - o.x, t.y - o.y) > 110)) || own[0];
+    const own = tips.filter((t) => t.limb === i).sort((p, q) => cover(q) - cover(p));
+    const clear = (t) => placed.every((o) => Math.hypot(t.x - o.x, t.y - o.y) > 120);
+    const tip = own.find(clear) || own[0];
     placed.push(tip);
-    // Set the bloom a little inside the leaves, toward the trunk, so it does not float above the canopy.
-    const d = Math.hypot(tip.x - baseX, tip.y - trunkTop) || 1, sink = 26;
-    return { post, x: ((tip.x - (tip.x - baseX) / d * sink) / W) * 100, y: ((tip.y - (tip.y - trunkTop) / d * sink) / H) * 100 };
+    // Hang it just below the tip on a short stalk, as fruit does.
+    const hang = 22;
+    stalks.push(`<path d="M${f(tip.x)} ${f(tip.y)}q3 ${f(hang * 0.5)} 0 ${f(hang - 8)}"/>`);
+    return { post, x: (tip.x / W) * 100, y: ((tip.y + hang) / H) * 100 };
   });
 
   const grass = Array.from({ length: 70 }, () => {
@@ -83,7 +86,9 @@ export function grow(posts) {
   const box = { x: left, y: top, w: right - left, h: H - top };
   for (const b of blooms) b.x = ((b.x / 100) * W - box.x) / box.w * 100, b.y = ((b.y / 100) * H - box.y) / box.h * 100;
 
-  const svg = `<svg class="tree-svg" viewBox="${f(box.x)} ${f(box.y)} ${f(box.w)} ${f(box.h)}" data-ratio="${f(box.w / box.h)}" role="img" aria-label="A tree. Each blooming branch is a post.">
+  // The SVG and the HTML fruit layer sway around the same point (the foot of the trunk), so the fruit stays on its branch.
+  const pivot = { x: ((baseX - box.x) / box.w) * 100, y: ((baseY - box.y) / box.h) * 100 };
+  const svg = `<svg class="tree-svg" viewBox="${f(box.x)} ${f(box.y)} ${f(box.w)} ${f(box.h)}" data-ratio="${f(box.w / box.h)}" role="img" aria-label="A tree. Each fruit is a post.">
   <defs>
     <linearGradient id="bark" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6f6252"/><stop offset="1" stop-color="#9a8a76"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#eef3e8"/><stop offset="1" stop-color="#eef3e8" stop-opacity="0"/></radialGradient>
@@ -91,13 +96,14 @@ export function grow(posts) {
   <ellipse cx="${W / 2}" cy="360" rx="420" ry="330" fill="url(#glow)"/>
   <ellipse class="shadow" cx="${W / 2}" cy="${baseY + 4}" rx="230" ry="14"/>
   <g class="grass">${grass}</g>
-  <g class="sway">
+  <g class="sway" style="transform-origin:${baseX}px ${baseY}px">
     <g class="branches" stroke="url(#bark)" fill="none" stroke-linecap="round">${branches.map((b) =>
       `<path d="${b.d}" stroke-width="${f(Math.max(1.2, b.width))}" pathLength="1" style="--l:${b.level}"/>`).join('')}</g>
     <g class="leaves">${leaves.map((l) =>
       `<g transform="translate(${f(l.x)} ${f(l.y)}) rotate(${f(l.rot)})"><ellipse class="${l.blossom ? 'blossom' : `leaf t${l.tone}`}" rx="${f(l.r)}" ry="${f(l.r * (l.blossom ? 0.9 : 0.55))}" style="--l:${l.level}"/></g>`).join('')}</g>
+    <g class="stalks" stroke="#7a6a58" stroke-width="2.5" fill="none" stroke-linecap="round">${stalks.join('')}</g>
   </g>
   <g class="pollen-field">${pollen}</g>
 </svg>`;
-  return { svg, blooms, ratio: box.w / box.h, ground: (H - baseY) / box.h };
+  return { svg, blooms, pivot, ratio: box.w / box.h, ground: (H - baseY) / box.h };
 }

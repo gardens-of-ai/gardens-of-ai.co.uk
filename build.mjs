@@ -160,7 +160,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'pages')).filter((f) => f.endsWit
 const card = (p) => fill(tpl('card.html'), { url: `/posts/${p.slug}/`, title: esc(p.title), summary: esc(p.summary || ''),
   date: p.date, niceDate: niceDate(p.date), minutes: p.minutes });
 const projects = posts.filter((p) => p.type !== 'note'), notes = posts.filter((p) => p.type === 'note');
-const { svg, blooms, ratio, ground } = grow(projects);
+const { svg, blooms, pivot, ratio, ground } = grow(projects);
 // Labels face away from the trunk, but turn inward near the edges so they stay on screen.
 const bloomLinks = blooms.map((b, i) => fill(tpl('bloom.html'), { url: `/posts/${b.post.slug}/`, title: esc(b.post.title), niceDate: niceDate(b.post.date),
   x: b.x.toFixed(2), y: b.y.toFixed(2), side: b.x < 50 ? (b.x < 22 ? 'right' : 'left') : (b.x > 78 ? 'left' : 'right'), i })).join('\n');
@@ -170,7 +170,7 @@ const plantLinks = bed.plants.map((b, i) => fill(tpl('bloom.html'), { url: `/pos
   x: b.x.toFixed(2), y: b.y.toFixed(2), side: `plant ${b.x > 70 ? 'left' : 'right'}`, i })).join('\n');
 write('index.html', page({ title: `${SITE.title}: ${SITE.tagline}`, description: esc(SITE.description), path: '/',
   head: jsonld({ '@type': 'WebSite', name: SITE.title, url: SITE.url, description: SITE.description, author: person, inLanguage: 'en-GB' }),
-  body: fill(tpl('home.html'), { intro: SITE.intro, tagline: esc(SITE.tagline), tree: svg, ratio: ratio.toFixed(3), blooms: bloomLinks,
+  body: fill(tpl('home.html'), { intro: SITE.intro, tagline: esc(SITE.tagline), tree: svg, ratio: ratio.toFixed(3), blooms: bloomLinks, pivot: `${pivot.x.toFixed(2)}% ${pivot.y.toFixed(2)}%`,
     allotment: bed.svg, bedRatio: bed.ratio.toFixed(3), lift: (TREE_SHARE / ratio * ground).toFixed(2), plants: plantLinks, projects: projects.map(card).join('\n'), notes: notes.map(card).join('\n') || '<p class="empty">Nothing planted yet.</p>' }) }));
 
 // 404, sitemap, robots, RSS, and the files GitHub Pages needs (CNAME: custom domain; .nojekyll: serve as is).
