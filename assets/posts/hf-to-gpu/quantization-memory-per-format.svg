@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="520" viewBox="0 0 1160 520" role="img" aria-labelledby="title description">
+  <title id="title">Quantization: fewer bits per weight means less memory</title>
+  <desc id="description">Raw weight size for a nine-billion-weight model. FP32 uses 32 bits per weight and about 36 GB. FP16 uses 16 bits and about 18 GB. Four-bit uses 4 bits and about 4.5 GB. The four-bit size leaves out scale values, metadata and working memory. Quantization trades some precision for a smaller model.</desc>
+  <rect width="1160" height="520" rx="24" fill="#f6f3ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#263b35">
+    <text x="48" y="49" font-size="13" font-weight="700" letter-spacing="2.2" fill="#54796d">WHAT QUANTIZATION MEANS</text>
+    <text x="48" y="98" font-size="36" font-weight="700">Fewer bits. Less memory.</text>
+    <text x="48" y="129" font-size="18" fill="#59665f">The same nine billion weights, stored in three formats.</text>
+
+    <rect x="48" y="160" width="1064" height="270" rx="18" fill="#fffdf8" stroke="#d8dcd2"/>
+
+    <text x="74" y="214" font-size="23" font-weight="700">FP32</text>
+    <text x="74" y="238" font-size="15" fill="#59665f">32 bits per weight</text>
+    <rect x="260" y="192" width="720" height="52" rx="9" fill="#f1eee6" stroke="#e1ddd2"/>
+    <text x="1000" y="227" font-size="25" font-family="Menlo, Consolas, monospace">36 GB</text>
+
+    <text x="74" y="299" font-size="23" font-weight="700">FP16</text>
+    <text x="74" y="323" font-size="15" fill="#59665f">16 bits per weight</text>
+    <rect x="260" y="277" width="360" height="52" rx="9" fill="#f1eee6" stroke="#e1ddd2"/>
+    <text x="640" y="312" font-size="25" font-family="Menlo, Consolas, monospace">18 GB</text>
+
+    <text x="74" y="384" font-size="23" font-weight="700">Four-bit</text>
+    <text x="74" y="408" font-size="15" fill="#59665f">4 bits per weight</text>
+    <rect x="260" y="362" width="90" height="52" rx="9" fill="#dce7d9" stroke="#c7d6c6"/>
+    <text x="370" y="397" font-size="25" font-family="Menlo, Consolas, monospace">4.5 GB</text>
+    <text x="520" y="397" font-size="17" fill="#9a624b">Smaller, but some precision is lost.</text>
+
+    <text x="48" y="465" font-size="15" fill="#59665f">Raw weight size only, in decimal GB. The four-bit size leaves out scale values, metadata and working memory.</text>
+    <text x="48" y="490" font-size="15" fill="#59665f">AWQ is one way to choose four-bit values with less loss.</text>
+  </g>
+</svg>

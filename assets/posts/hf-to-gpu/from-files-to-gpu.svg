@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 790" role="img" aria-labelledby="title desc">
+  <title id="title">From model files to GPU execution</title>
+  <desc id="desc">A Hugging Face repository provides weights, configuration and tokenizer files. vLLM selects supported model code, loads the weights and schedules requests. Frameworks and GPU libraries dispatch kernels that the GPU executes. The files alone do not define an executable serving system.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#5f7d5a"/></marker>
+  </defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#33372f}
+    .title{font-family:Georgia,serif;font-size:36px}
+    .label{font-size:27px;font-weight:600}
+    .body{font-size:23px}
+    .small{font-size:22px;fill:#58634f}
+    .flow{fill:none;stroke:#5f7d5a;stroke-width:2.5;marker-end:url(#arrow)}
+  </style>
+  <rect width="720" height="790" rx="12" fill="#fbf9f4"/>
+  <text x="32" y="59" class="title">A download is not a running model</text>
+  <text x="32" y="98" class="small">Files, executable code, and hardware have different jobs.</text>
+  <rect x="32" y="134" width="656" height="192" rx="12" fill="#eef3e8"/>
+  <text x="56" y="177" class="label">From Hugging Face</text>
+  <path d="M260 196V300M472 196V300" stroke="#cad5c3"/>
+  <text x="56" y="222" class="body" font-weight="600">Weights</text>
+  <text x="56" y="259" class="small">Learned</text><text x="56" y="290" class="small">numbers</text>
+  <text x="284" y="222" class="body" font-weight="600">Configuration</text>
+  <text x="284" y="259" class="small">Architecture</text><text x="284" y="290" class="small">and settings</text>
+  <text x="496" y="222" class="body" font-weight="600">Tokenizer</text>
+  <text x="496" y="259" class="small">Text ↔</text><text x="496" y="290" class="small">token IDs</text>
+  <path d="M360 336V373" class="flow"/>
+  <rect x="32" y="390" width="656" height="166" rx="12" fill="#fff" stroke="#e7e3d8"/>
+  <text x="56" y="435" class="label">vLLM</text>
+  <text x="56" y="477" class="body">Select supported model code. Load weights.</text>
+  <text x="56" y="516" class="body">Prepare inputs. Schedule requests and caches.</text>
+  <path d="M360 566V604" class="flow"/>
+  <rect x="32" y="621" width="656" height="125" rx="12" fill="#fbefe7"/>
+  <text x="56" y="666" class="label">Framework, GPU libraries, and GPU</text>
+  <text x="56" y="708" class="body">Dispatch kernels. Execute numerical operations.</text>
+  <text x="32" y="775" class="small">The model code defines the computation, not the GPU.</text>
+</svg>

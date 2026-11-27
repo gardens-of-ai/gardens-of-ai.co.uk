@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="640" viewBox="0 0 1160 640" role="img" aria-labelledby="title description">
+  <title id="title">Each group of weights has its own scale</title>
+  <desc id="description">Two groups of weights share one number line from minus 0.8 to 0.8. Group A has small weights and a scale of 0.02, so its 16 codes sit close together and the largest rounding error is 0.01. Group B has larger weights and a scale of 0.1, so its 16 codes are spread wider and the largest rounding error is 0.05. In the checkpoint, each group holds 128 weights and has one scale and one zero-point. The values are illustrative.</desc>
+  <rect width="1160" height="640" rx="24" fill="#f6f3ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#263b35">
+    <text x="48" y="49" font-size="13" font-weight="700" letter-spacing="2.2" fill="#54796d">GROUP SIZE 128</text>
+    <text x="48" y="98" font-size="36" font-weight="700">Each group sets its own spacing.</text>
+    <text x="48" y="129" font-size="18" fill="#59665f">Every 128 weights share one scale and one zero-point. Each tick is one of the 16 codes.</text>
+    <rect x="48" y="160" width="520" height="260" rx="18" fill="#fffdf8" stroke="#d8dcd2"/>
+    <text x="74" y="197" font-size="23" font-weight="700">Group A: small weights</text>
+    <text x="74" y="222" font-size="15" fill="#59665f">Illustrative scale: 0.02</text>
+    <line x1="68" y1="293" x2="548" y2="293" stroke="#b9cabc" stroke-width="2"/>
+    <line x1="260.0" y1="278" x2="260.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="266.0" y1="278" x2="266.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="272.0" y1="278" x2="272.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="278.0" y1="278" x2="278.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="284.0" y1="278" x2="284.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="290.0" y1="278" x2="290.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="296.0" y1="278" x2="296.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="302.0" y1="278" x2="302.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="308.0" y1="278" x2="308.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="314.0" y1="278" x2="314.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="320.0" y1="278" x2="320.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="326.0" y1="278" x2="326.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="332.0" y1="278" x2="332.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="338.0" y1="278" x2="338.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="344.0" y1="278" x2="344.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="350.0" y1="278" x2="350.0" y2="308" stroke="#54796d" stroke-width="2.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#59665f" text-anchor="middle">
+      <text x="68" y="334" text-anchor="start">−0.8</text><text x="308" y="334">0</text><text x="548" y="334" text-anchor="end">0.8</text>
+    </g>
+    <text x="74" y="372" font-size="16">16 codes cover −0.16 to 0.14.</text>
+    <text x="74" y="398" font-size="16" fill="#9a624b">Largest rounding error: 0.01</text>
+    <rect x="592" y="160" width="520" height="260" rx="18" fill="#edf2e9" stroke="#b9cabc"/>
+    <text x="618" y="197" font-size="23" font-weight="700">Group B: larger weights</text>
+    <text x="618" y="222" font-size="15" fill="#59665f">Illustrative scale: 0.1</text>
+    <line x1="612" y1="293" x2="1092" y2="293" stroke="#b9cabc" stroke-width="2"/>
+    <line x1="612.0" y1="278" x2="612.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="642.0" y1="278" x2="642.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="672.0" y1="278" x2="672.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="702.0" y1="278" x2="702.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="732.0" y1="278" x2="732.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="762.0" y1="278" x2="762.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="792.0" y1="278" x2="792.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="822.0" y1="278" x2="822.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="852.0" y1="278" x2="852.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="882.0" y1="278" x2="882.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="912.0" y1="278" x2="912.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="942.0" y1="278" x2="942.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="972.0" y1="278" x2="972.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="1002.0" y1="278" x2="1002.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="1032.0" y1="278" x2="1032.0" y2="308" stroke="#54796d" stroke-width="2.5"/><line x1="1062.0" y1="278" x2="1062.0" y2="308" stroke="#54796d" stroke-width="2.5"/>
+    <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#59665f" text-anchor="middle">
+      <text x="612" y="334" text-anchor="start">−0.8</text><text x="852" y="334">0</text><text x="1092" y="334" text-anchor="end">0.8</text>
+    </g>
+    <text x="618" y="372" font-size="16">16 codes cover −0.80 to 0.70.</text>
+    <text x="618" y="398" font-size="16" fill="#9a624b">Largest rounding error: 0.05</text>
+
+    <rect x="48" y="444" width="1064" height="130" rx="18" fill="#fffdf8" stroke="#d8dcd2"/>
+    <text x="74" y="476" font-size="13" font-weight="700" letter-spacing="1.4" fill="#54796d">WHAT A GROUP COSTS</text>
+    <text x="74" y="508" font-size="18">128 codes × 4 bits = 512 bits = 64 bytes.</text>
+    <text x="74" y="536" font-size="18">One scale and one zero-point per group need extra storage, but only one pair for every 128 weights.</text>
+    <text x="74" y="560" font-size="15" fill="#59665f">One scale for all weights would have to cover the widest range, so small weights would lose precision.</text>
+    <text x="48" y="610" font-size="15" fill="#59665f">Illustrative values, not from this checkpoint. In the checkpoint, each group holds 128 weights.</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540" role="img" aria-labelledby="title description">
+  <title id="title">A larger activation increases the effect of the same weight rounding error</title>
+  <desc id="description">Two illustrative single multiplications use the same weight change, from 0.37 to 0.40. With an activation of 1, the product changes from 0.37 to 0.40, a change of plus 0.03. With an activation of 10, it changes from 3.70 to 4.00, a change of plus 0.30. The activation stays fixed within each comparison. These are illustrative values, not checkpoint data or a model-quality measurement.</desc>
+  <rect width="1160" height="540" rx="24" fill="#f6f3ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#263b35">
+    <rect x="48" y="48" width="510" height="324" rx="18" fill="#fffdf8" stroke="#d8dcd2"/>
+    <rect x="602" y="48" width="510" height="324" rx="18" fill="#edf2e9" stroke="#b9cabc"/>
+
+    <text x="74" y="87" font-size="23" font-weight="700">Input activation = 1</text>
+    <text x="628" y="87" font-size="23" font-weight="700">Input activation = 10</text>
+    <text x="74" y="117" font-size="17" fill="#59665f">Weight rounds from 0.37 to 0.40.</text>
+    <text x="628" y="117" font-size="17" fill="#59665f">Weight rounds from 0.37 to 0.40.</text>
+    <path d="M 74 139 H 532" stroke="#d8dcd2"/>
+    <path d="M 628 139 H 1086" stroke="#b9cabc"/>
+
+    <text x="74" y="173" font-size="15" fill="#59665f">Before rounding</text>
+    <text x="628" y="173" font-size="15" fill="#59665f">Before rounding</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="25">
+      <text x="74" y="209">1 × 0.37 = 0.37</text>
+      <text x="628" y="209">10 × 0.37 = 3.70</text>
+    </g>
+
+    <text x="74" y="248" font-size="15" fill="#59665f">After rounding</text>
+    <text x="628" y="248" font-size="15" fill="#59665f">After rounding</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="25">
+      <text x="74" y="284">1 × 0.40 = 0.40</text>
+      <text x="628" y="284">10 × 0.40 = 4.00</text>
+    </g>
+
+    <rect x="74" y="310" width="458" height="38" rx="9" fill="#f1eee6" stroke="#e1ddd2"/>
+    <rect x="628" y="310" width="458" height="38" rx="9" fill="#dce7d9" stroke="#c7d6c6"/>
+    <text x="90" y="336" font-size="17" fill="#59665f">Product change</text>
+    <text x="644" y="336" font-size="17" fill="#59665f">Product change</text>
+    <g font-family="Menlo, Consolas, monospace" font-size="23" font-weight="700" fill="#9a624b" text-anchor="end">
+      <text x="516" y="336">+0.03</text>
+      <text x="1070" y="336">+0.30</text>
+    </g>
+
+    <text x="48" y="414" font-size="20" font-weight="700">Same weight change. Larger activation. Larger change in the product.</text>
+    <text x="48" y="446" font-size="18" fill="#54796d">Change in product = activation × change in weight</text>
+    <text x="48" y="484" font-size="15" fill="#59665f">Illustrative rounding and one multiplication. The activation stays fixed within each comparison.</text>
+    <text x="48" y="509" font-size="15" fill="#59665f">These are not checkpoint values or a measurement of model quality.</text>
+  </g>
+</svg>

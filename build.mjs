@@ -87,7 +87,11 @@ function markdown(src) {
       i++;
       out.push(`<aside class="callout ${m[1]}">${m[2] ? `<p class="callout-title">${inline(m[2])}</p>` : ''}${markdown(body.join('\n'))}</aside>`);
     } else if ((m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/))) {   // image on its own line: figure, alt text as caption
-      out.push(`<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"><figcaption>${inline(m[1])}</figcaption></figure>`);
+      let j = i + 1, caption = inline(m[1]);                   // ...unless the next paragraph is one *italic* line: that is the caption
+      while (j < lines.length && !lines[j].trim()) j++;
+      const c = lines[j] && lines[j].trim().match(/^\*([^*][\s\S]*[^*])\*$/);
+      if (c && !(lines[j + 1] || '').trim()) { caption = inline(c[1]); i = j; }
+      out.push(`<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"><figcaption>${caption}</figcaption></figure>`);
       i++;
     } else {                                                   // paragraph
       const body = [];
